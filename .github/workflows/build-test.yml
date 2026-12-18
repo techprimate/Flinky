@@ -66,7 +66,7 @@ jobs:
       - name: Wait for iOS Simulator
         id: simulator
         background: true
-        uses: kula-app/wait-for-services-action/ios-simulator@v1.3.0
+        uses: kula-app/wait-for-services-action/ios-simulator@v1.3.1
         with:
           device: iPhone 17 Pro
           boot: true
@@ -123,7 +123,7 @@ jobs:
       - name: Wait for iOS Simulator
         id: simulator
         background: true
-        uses: kula-app/wait-for-services-action/ios-simulator@v1.3.0
+        uses: kula-app/wait-for-services-action/ios-simulator@v1.3.1
         with:
           device: iPhone 17 Pro
           boot: true
