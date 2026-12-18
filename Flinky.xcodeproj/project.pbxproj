@@ -2297,7 +2297,7 @@
 			repositoryURL = "https://github.com/getsentry/sentry-apple-swift-log";
 			requirement = {
 				kind = exactVersion;
-				version = 9.35.0;
+				version = 9.37.1;
 			};
 			traits = (
 				SentryFromSource,
@@ -2316,7 +2316,7 @@
 			repositoryURL = "https://github.com/getsentry/sentry-cocoa";
 			requirement = {
 				kind = exactVersion;
-				version = 9.35.0;
+				version = 9.37.1;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
