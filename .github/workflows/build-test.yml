@@ -15,7 +15,7 @@ concurrency:
 jobs:
   build:
     name: Build
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 60
     steps:
       - name: Checkout Code
@@ -55,7 +55,7 @@ jobs:
 
   test:
     name: Test
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 60
     steps:
       - name: Checkout Code
@@ -63,25 +63,26 @@ jobs:
         with:
           submodules: true
 
+      # Keep Homebrew's sandbox preflight off the simulator's startup load.
+      - name: Install Dependencies
+        run: brew bundle --file Brewfile-ci
+
       - name: Wait for iOS Simulator
         id: simulator
         background: true
-        uses: kula-app/wait-for-services-action/ios-simulator@v1.3.0
+        uses: kula-app/wait-for-services-action/ios-simulator@v1.3.1
         with:
-          device: iPhone 17 Pro
+          device: iPhone 18 Pro
           boot: true
           warm-xcodebuild-settings: true
           project: Flinky.xcodeproj
           scheme: App
 
-      - name: Install Dependencies
-        run: brew bundle --file Brewfile-ci
-
       - name: Wait for Simulator Readiness
         wait: simulator
 
       - name: Test
-        run: make test-ios "DEVICE_NAME=iPhone 17 Pro"
+        run: make test-ios "DEVICE_NAME=iPhone 18 Pro"
         env:
           LICENSE_PLIST_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -112,7 +113,7 @@ jobs:
 
   test-ui:
     name: Test UI
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 60
     steps:
       - name: Checkout Code
@@ -120,25 +121,26 @@ jobs:
         with:
           submodules: true
 
+      # Keep Homebrew's sandbox preflight off the simulator's startup load.
+      - name: Install Dependencies
+        run: brew bundle --file Brewfile-ci
+
       - name: Wait for iOS Simulator
         id: simulator
         background: true
-        uses: kula-app/wait-for-services-action/ios-simulator@v1.3.0
+        uses: kula-app/wait-for-services-action/ios-simulator@v1.3.1
         with:
-          device: iPhone 17 Pro
+          device: iPhone 18 Pro
           boot: true
           warm-xcodebuild-settings: true
           project: Flinky.xcodeproj
           scheme: UITests
 
-      - name: Install Dependencies
-        run: brew bundle --file Brewfile-ci
-
       - name: Wait for Simulator Readiness
         wait: simulator
 
       - name: Test UI
-        run: make test-ui-ios "DEVICE_NAME=iPhone 17 Pro"
+        run: make test-ui-ios "DEVICE_NAME=iPhone 18 Pro"
         env:
           LICENSE_PLIST_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

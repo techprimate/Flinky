@@ -23,8 +23,8 @@ SCREENSHOTS_OUTPUT_DIR = "fastlane/screenshots"
 
 # Default devices for App Store Connect
 SCREENSHOT_DEVICES = [
-  "iPhone 17 Pro Max",     # iPhone 6.9" display
-  "iPhone 17 Pro",         # iPhone 6.3" display
+  "iPhone 18 Pro Max",     # iPhone 6.9" display
+  "iPhone 18 Pro",         # iPhone 6.3" display
   "iPad Pro 13-inch (M5)", # iPad 13" display
   "iPad Pro 11-inch (M5)"  # iPad 11" display
 ].freeze
@@ -73,7 +73,7 @@ desc <<~DESC
   Runs test-without-building on the specified device using a pre-built test bundle.
   Handles simulator status bar override and screenshot collection.
   Options:
-    device: simulator device name (required, e.g. "iPhone 17 Pro")
+    device: simulator device name (required, e.g. "iPhone 18 Pro")
     simulator_udid: pre-resolved simulator UDID (skips lookup and boot if provided)
     derived_data_path: path to pre-built test products (default: /tmp/screenshot_derived_data)
     language: language code for screenshots (default: en-US)
