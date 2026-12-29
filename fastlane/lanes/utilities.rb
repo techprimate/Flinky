@@ -97,8 +97,8 @@ lane :generate_screenshots do
   capture_screenshots(
     scheme: "ScreenshotUITests",
     devices: [
-      "iPhone 17 Pro Max", # iPhone 6.9" display
-      "iPhone 17 Pro", # iPhone 6.3" display
+      "iPhone 18 Pro Max", # iPhone 6.9" display
+      "iPhone 18 Pro", # iPhone 6.3" display
 
       "iPad Pro 13-inch (M5)", # iPad 13" display
       "iPad Pro 11-inch (M5)" # iPad 11" display
@@ -143,7 +143,7 @@ lane :generate_screenshots_ci do |options|
 
   build_screenshots(derived_data_path: derived_data_path, destination: destination)
   run_screenshot_on_device(
-    device: "iPhone 17 Pro",
+    device: "iPhone 18 Pro",
     simulator_udid: simulator_udid,
     derived_data_path: derived_data_path
   )

@@ -46,7 +46,7 @@ jobs:
   # ============================================================================
   release-build:
     name: Build Release
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 60
     needs: resolve-ref
     steps:
@@ -117,7 +117,7 @@ jobs:
 
   build-screenshots:
     name: Build Screenshots
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 30
     needs: resolve-ref
     steps:
@@ -160,15 +160,15 @@ jobs:
 
   screenshot:
     name: Screenshot ${{ matrix.device }}
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 30
     needs: [resolve-ref, build-screenshots]
     strategy:
       fail-fast: false
       matrix:
         device:
-          - "iPhone 17 Pro Max"
-          - "iPhone 17 Pro"
+          - "iPhone 18 Pro Max"
+          - "iPhone 18 Pro"
           - "iPad Pro 13-inch (M5)"
           - "iPad Pro 11-inch (M5)"
     steps:
@@ -177,6 +177,10 @@ jobs:
         with:
           ref: ${{ needs.resolve-ref.outputs.sha }}
           submodules: true
+
+      # Keep Homebrew's sandbox preflight off the simulator's startup load.
+      - name: Install Dependencies
+        run: brew bundle --file Brewfile-ci
 
       - name: Wait for iOS Simulator
         id: simulator
@@ -188,9 +192,6 @@ jobs:
           warm-xcodebuild-settings: true
           project: Flinky.xcodeproj
           scheme: ScreenshotUITests
-
-      - name: Install Dependencies
-        run: brew bundle --file Brewfile-ci
 
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
@@ -230,7 +231,7 @@ jobs:
 
   release-upload:
     name: Upload to App Store
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 60
     needs: [resolve-ref, release-build, screenshot]
     steps:

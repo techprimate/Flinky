@@ -15,7 +15,7 @@ concurrency:
 jobs:
   build-screenshots:
     name: Build Screenshots
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 30
     steps:
       - name: Checkout Code
@@ -53,20 +53,24 @@ jobs:
 
   screenshot:
     name: Screenshot ${{ matrix.device }}
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 30
     needs: build-screenshots
     strategy:
       fail-fast: false
       matrix:
         device:
-          - "iPhone 17 Pro"
+          - "iPhone 18 Pro"
           - "iPad Pro 13-inch (M5)"
     steps:
       - name: Checkout Code
         uses: actions/checkout@v7
         with:
           submodules: true
+
+      # Keep Homebrew's sandbox preflight off the simulator's startup load.
+      - name: Install Dependencies
+        run: brew bundle --file Brewfile-ci
 
       - name: Wait for iOS Simulator
         id: simulator
@@ -78,9 +82,6 @@ jobs:
           warm-xcodebuild-settings: true
           project: Flinky.xcodeproj
           scheme: ScreenshotUITests
-
-      - name: Install Dependencies
-        run: brew bundle --file Brewfile-ci
 
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
@@ -119,7 +120,7 @@ jobs:
 
   screenshots:
     name: Screenshots
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 10
     needs: screenshot
     if: always()

@@ -15,7 +15,7 @@ permissions:
 jobs:
   release:
     name: Release Beta
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 60
     steps:
       - name: Generate GitHub App Token
@@ -32,18 +32,19 @@ jobs:
           submodules: true
           token: ${{ steps.github_app_token.outputs.token }}
 
+      # Keep Homebrew's sandbox preflight off the simulator's startup load.
+      - name: Install Dependencies
+        run: brew bundle --file Brewfile-ci
+
       # Boot without build-settings warmup while the archive uses Xcode.
       - name: Boot iOS Simulator
         id: simulator_boot
         background: true
         uses: kula-app/wait-for-services-action/ios-simulator@v1.3.0
         with:
-          device: iPhone 17 Pro
+          device: iPhone 18 Pro
           boot: true
           warm-xcodebuild-settings: false
-
-      - name: Install Dependencies
-        run: brew bundle --file Brewfile-ci
 
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
@@ -78,7 +79,7 @@ jobs:
         id: simulator
         uses: kula-app/wait-for-services-action/ios-simulator@v1.3.0
         with:
-          device: iPhone 17 Pro
+          device: iPhone 18 Pro
           boot: true
           warm-xcodebuild-settings: true
           project: Flinky.xcodeproj
