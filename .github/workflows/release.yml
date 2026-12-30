@@ -110,7 +110,7 @@ jobs:
 
       - name: Run CI Diagnostics
         if: failure()
-        uses: philprime/diagnostics-action@v0.0.3
+        uses: philprime/diagnostics-action@v0.0.4
         with:
           project: Flinky.xcodeproj
           scheme: App
@@ -149,7 +149,7 @@ jobs:
 
       - name: Run CI Diagnostics
         if: failure()
-        uses: philprime/diagnostics-action@v0.0.3
+        uses: philprime/diagnostics-action@v0.0.4
         with:
           project: Flinky.xcodeproj
           scheme: App
@@ -220,7 +220,7 @@ jobs:
 
       - name: Run CI Diagnostics
         if: failure()
-        uses: philprime/diagnostics-action@v0.0.3
+        uses: philprime/diagnostics-action@v0.0.4
         with:
           project: Flinky.xcodeproj
           scheme: App
@@ -315,7 +315,7 @@ jobs:
 
       - name: Run CI Diagnostics
         if: failure()
-        uses: philprime/diagnostics-action@v0.0.3
+        uses: philprime/diagnostics-action@v0.0.4
         with:
           project: Flinky.xcodeproj
           scheme: App
