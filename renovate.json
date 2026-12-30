@@ -37,8 +37,10 @@
       "packageNameTemplate": "https://github.com/{{{replace 'https://github.com/' '' packageName}}}"
     }
   ],
-  "dependencyDashboard": true,
-  "dependencyDashboardAutoclose": false,
+  "dependencyDashboard": {
+    "enabled": true,
+    "autoclose": false
+  },
   "extends": ["config:recommended"],
   "git-submodules": {
     "enabled": true
